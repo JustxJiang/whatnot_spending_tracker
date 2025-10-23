@@ -12,6 +12,5 @@ body{
     justify-content: center;
     align-items: center;
     background-repeat: no-repeat;
-
-    background: linear-gradient(to bottom, black, #FDCB6E);
+    background: linear-gradient(to bottom, black, #f7e547);
 }

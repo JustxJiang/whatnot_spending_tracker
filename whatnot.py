@@ -27,7 +27,7 @@ def home():
     return render_template("home.html", total=total) 
 
 @app.route("/details", methods=["GET", "POST"]) 
-def bids():
+def details():
     init_db()
 
     # form
@@ -54,7 +54,7 @@ def delete_bid(bid_id):
     with sqlite3.connect("bids.db") as conn: 
         conn.execute("DELETE FROM bids WHERE id = ?", (bid_id,))
         conn.commit()
-    return redirect(url_for("index"))
+    return redirect(url_for("details"))
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=True)
