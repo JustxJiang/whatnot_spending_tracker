@@ -1,0 +1,17 @@
+body{
+    background-color: #0D0D0D;
+    color: whitesmoke;
+    font-family: "Poppins", sans-serif;
+}
+
+
+.container{
+    background-color: rgb(235, 235, 76);
+    color:black;
+    weight: 400px; 
+    height: 600px;
+    border-radius: 16px;
+    display:flex;
+    flex-direction: column;
+    overflow: auto;
+}

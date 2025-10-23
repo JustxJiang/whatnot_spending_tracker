@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spending Tracker</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='home.css')}}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Whatnot Spending Tracker</h1>
+        <!-- Using Jinja2 syntax from Flask built-in templating engine -->
+        <div class="content">
+            <h2>Total Spent: ${{"%.2f"|format(total)}}</h2>
+            <a href="{{url_for('bids')}}"><button>View Bids</button></a>
+        </div>
+    </div>
+</body>
+</html>

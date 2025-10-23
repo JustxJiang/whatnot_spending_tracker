@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spending Tracker</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='details.css')}}">
+</head>
+<body>
+    <h1>How much did you Spend? - On Whatnot</h1>
+    <form method="POST" class="form">
+        <input name="item" placeholder="Item" required>
+        <input name="amount" placeholder="Amount" required type="number" step="0.01">
+        <button type="submit">Add Bid</button>
+    </form>    
+    <div class="container">
+        <!-- Using Jinja2 syntax from Flask built-in templating engine -->
+        <h2>Total Spent: ${{"%.2f"|format(total)}}</h2>
+        <ul> 
+            {% for id, item, a in rows %}  
+                <li>
+                    <strong>{{item}}</strong> - ${{"%.2f"|format(a)}}
+                    <form method="POST" action="{{url_for('delete_bid', bid_id=id)}}">
+                        <button class="delete_btn" type="submit">X</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
