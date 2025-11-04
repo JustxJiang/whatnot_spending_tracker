@@ -20,6 +20,11 @@
             {% for id, item, a in rows %}  
                 <li>
                     <strong>{{item}}</strong> - ${{"%.2f"|format(a)}}
+                    <form class="edit_form" method="POST" action="{{url_for("update_bid", bid_id=id)}}">
+                        <input name = "item" value="{{item}}" required>
+                        <input name = "amount" type ="number" step="0.01" value="{{a}}" required>
+                        <button type="submit">save</button>
+                    </form>
                     <form method="POST" action="{{url_for('delete_bid', bid_id=id)}}">
                         <button class="delete_btn" type="submit">X</button>
                     </form>
@@ -27,5 +32,6 @@
             {% endfor %}
         </ul>
     </div>
+    <a href="/"><button>go back</button></a>
 </body>
 </html>

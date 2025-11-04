@@ -56,5 +56,15 @@ def delete_bid(bid_id):
         conn.commit()
     return redirect(url_for("details"))
 
+@app.route("/update/<int:bid_id>", methods=["POST"])
+def update_bid(bid_id):
+    item = request.form["item"]
+    amount = float(request.form["amount"])
+    with sqlite3.connect("bids.db") as conn:
+        conn.execute("UPDATE bids SET item = ?, amount = ? WHERE id = ?", (item, amount, bid_id))
+        conn.commit()
+    return redirect(url_for("details"))
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=True)

@@ -9,13 +9,15 @@
 <body>
 
     <div class="container">
-        <h1>Know your spending, own your choices.</h1>
-        <p>Whatnot Spending Tracker</p>
+        <h1 class="title">Know your spending, own your choices.</h1>
+        <h3>Whatnot Spending Tracker</h3>
         <!-- Using Jinja2 syntax from Flask built-in templating engine -->
-        <div class="content">
-            <h2>Total Spent: ${{"%.2f"|format(total)}}</h2>
-            <a href="{{url_for('bids')}}"><button>View Bids</button></a>
+        <p>How much did you spend so far?</p>
+        <p>v</p>
+        <div class="cover">
+            <h2 class="total">${{"%.2f"|format(total)}}</h2>
         </div>
+        <a href="{{url_for('details')}}" class="btn">View Bids</a>
     </div>
 </body>
 </html>
